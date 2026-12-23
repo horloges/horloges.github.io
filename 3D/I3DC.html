@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue des modèles 3D d’horloges d’édifice</title>
+<style>
+
+/* ============================================================
+   Couleurs et présentation générale
+   ============================================================ */
+
+:root {
+    --ink: #252a2e;
+    --muted: #68737d;
+    --line: #dce2e7;
+    --soft: #f5f7f8;
+    --accent: #315d78;
+    --pale: #eaf0f4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main {
+    width: min(1440px, calc(100% - 40px));
+    margin: 42px auto 64px;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+}
+
+.intro,
+footer {
+    color: var(--muted);
+}
+
+
+/* ============================================================
+   Sommaire des collections
+   ============================================================ */
+
+.toc {
+    margin: 24px 0 30px;
+}
+
+.toc table {
+    width: auto;
+    min-width: 280px;
+    table-layout: auto;
+    border: 1px solid var(--line);
+    border-collapse: collapse;
+}
+
+.toc caption {
+    padding: 0 0 7px;
+    text-align: left;
+    font-weight: 650;
+}
+
+.toc td {
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.toc tr:last-child td {
+    border-bottom: 0;
+}
+
+.toc td:last-child {
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   Titres des collections
+   ============================================================ */
+
+.group {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 30px 0 12px;
+    padding: 11px 15px;
+    background: var(--pale);
+    border-left: 4px solid var(--accent);
+}
+
+.group h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.group span {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+/* ============================================================
+   Tableau des modèles : dimensions des colonnes
+   ============================================================ */
+
+.wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.wrap table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+/* Largeurs des colonnes */
+
+.wrap table.catalogue {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.wrap table.catalogue th:nth-child(1),
+.wrap table.catalogue td:nth-child(1) {
+    width: 86px;
+}
+
+.wrap table.catalogue th:nth-child(2),
+.wrap table.catalogue td:nth-child(2) {
+    width: 200px;
+}
+
+.wrap table.catalogue th:nth-child(4),
+.wrap table.catalogue td:nth-child(4) {
+    width: 300px;
+}
+
+
+/* ============================================================
+   En-tête et cellules du tableau
+   ============================================================ */
+
+.wrap th {
+    padding: 11px 10px;
+    background: var(--soft);
+    color: #48535c;
+    font-size: .82rem;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+}
+
+.wrap td {
+    padding: 18px 10px;
+    vertical-align: top;
+}
+
+
+.wrap tbody tr + tr > td {
+    border-top: 1px solid var(--line);
+}
+
+.wrap td.id {
+    color: var(--accent);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   Miniatures
+   ============================================================ */
+
+.thumb {
+    display: block;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+.thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.empty {
+    display: flex;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 4 / 3;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    color: #89939b;
+    background: var(--soft);
+    border: 1px dashed #cbd3d9;
+    border-radius: 4px;
+    font-size: .82rem;
+    text-align: center;
+}
+
+
+/* ============================================================
+   Informations sur le modèle et l'horloge
+   ============================================================ */
+
+h3 {
+    margin: 0 0 8px;
+    font-size: 1.04rem;
+    line-height: 1.35;
+}
+
+.desc,
+.note {
+    margin: 7px 0 0;
+    color: #4e5961;
+    font-size: .93rem;
+    white-space: pre-line;
+}
+
+.meta {
+    margin: 0 0 11px;
+    color: #4e5961;
+    font-size: .9rem;
+}
+
+.meta strong,
+.label {
+    color: #303940;
+    font-weight: 650;
+}
+
+.meta div + div {
+    margin-top: 3px;
+}
+
+
+/* ============================================================
+   Liens et bouton de visualisation
+   ============================================================ */
+
+a {
+    color: var(--accent);
+}
+
+.viewer {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 7px 11px;
+    color: white;
+    background: var(--accent);
+    border-radius: 4px;
+    font-size: .87rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.viewer:hover {
+    background: #24465b;
+}
+
+.visual {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: .88rem;
+}
+
+
+/* ============================================================
+   Documentation et informations complémentaires
+   ============================================================ */
+
+.docs {
+    margin: 10px 0 0;
+    padding: 9px 0 0;
+    border-top: 1px solid #edf0f2;
+    font-size: .87rem;
+}
+
+.docs-title {
+    color: #59636b;
+    font-weight: 650;
+}
+
+.docs ul {
+    margin: 3px 0 0;
+    padding-left: 17px;
+}
+
+.docs li + li {
+    margin-top: 4px;
+}
+
+.ref {
+    color: #59636b;
+}
+
+.extra {
+    margin-top: 9px;
+    color: #59636b;
+    font-size: .87rem;
+}
+
+.extra div + div {
+    margin-top: 3px;
+}
+
+footer {
+    margin-top: 18px;
+    font-size: .82rem;
+}
+
+
+/* ============================================================
+   Adaptation aux écrans de taille moyenne
+   ============================================================ */
+
+@media (max-width: 850px) {
+
+    main {
+        width: min(100% - 24px, 680px);
+        margin-top: 25px;
+    }
+
+    .wrap {
+        overflow: visible;
+        border: 0;
+    }
+
+    /* Le tableau devient une succession de fiches */
+
+    .wrap table,
+    .wrap tbody,
+    .wrap tr,
+    .wrap td {
+        display: block;
+        width: 100%;
+    }
+
+    .wrap thead {
+        display: none;
+    }
+
+    .wrap tbody tr {
+        display: grid;
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 0 14px;
+        margin-bottom: 12px;
+        padding: 14px 0;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+    }
+
+    .wrap td {
+        padding: 7px 10px;
+    }
+
+    .wrap td.id {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .wrap td.thumbcell {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .wrap td.model {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+
+    .wrap td.info {
+        grid-column: 1 / -1;
+        margin-top: 8px;
+        border-top: 1px solid #edf0f2;
+    }
+
+
+}
+
+
+/* ============================================================
+   Adaptation aux petits écrans
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    .wrap tbody tr {
+        grid-template-columns: 1fr;
+    }
+
+    .wrap td.id,
+    .wrap td.thumbcell,
+    .wrap td.model,
+    .wrap td.info {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+
+}
+
+</style>
+</head>
+<body><main>
+<header><h1>Catalogue des modèles 3D d’horloges d’édifice</h1><p class="intro">Modèles 3D — présentation par collections</p></header>
+<p>Cette page a pour but de recenser les principaux modèles 3D d'horloges
+  d'édifice. Ces derniers temps, il y a eu un nombre de plus en plus grand
+  de nouveaux modèles et jusqu'à présent il n'y avait aucun recensement
+  de ces modèles et aucune évaluation indépendante. Certains modèles sont
+  accessibles via des visionneuses (format GLB par exemple)
+  ou des animations youtube, pour d'autres il n'y a que quelques copies
+  d'écran. Certains modèles ne sont visibles que dans des musées.
+  Les informations sur les modèles sont donc très dispersées
+  et le public intéressé a du mal à avoir une vue d'ensemble de ces modèles,
+  surtout que chaque auteur affirme que ses modèles sont les meilleurs.
+
+<p>Dans ce qui suit, je n'ai fait figurer que les modèles 3D qui ont été
+mentionnés publiquement et non les modèles expérimentaux et inachevés
+dont on connaît rarement les détails. J'ai pour ma part réalisé un certain
+nombre de constructions en 3D, mais qui ne sont souvent que des fragments
+  d'un mécanisme. D'autres auteurs sont probablement dans le même cas.
+
+<p>La modélisation d'horloges d'édifice n'est pas récente, puisqu'elle
+  remonte au moins au début des années 1990.
+  La <a href="https://horloges.github.io/3D/timeline-fr.html">frise chronologique</a> que j'ai réalisée début 2025 donne une vue d'ensemble des réalisations,
+  mais sans décrire chacune d'elle en détail. On voit en tous cas qu'il y a
+  une grande hétérogénéité.
+
+<p>Il se pose d'ailleurs la question de savoir ce que l'on appelle un modèle 3D.
+Certains modèles 3D n'ont en fait qu'une existence visuelle, ils peuvent avoir
+été dessinés en temps réel (par exemple avec OpenGL),
+sans que l'on puisse concrètement identifier
+un fichier isolé pour chaque pièce. Ce doit être le cas de la plupart
+des modèles faits avec Blender. Néanmoins, j'ai tout de même intégré
+de tels modèles dans ma liste, car leur conception est commune
+avec celles de modèles CAO réalisés avec SolidWorks ou d'autres logiciels
+  de ce genre.
+
+<p>La réalisation d'un modèle 3D tend par ailleurs à occulter d'autres
+  priorités relatives au patrimoine horloger et j'en profite pour insister
+  là-dessus. Un modèle 3D ne remplace pas une vraie étude scientifique
+  ni une vraie documentation. Par ailleurs, un modèle 3D a intérêt
+  à être ouvert et pérenne, ce qui est en fait rarement le cas
+  dans les modèles présentés sur cette page.
+  Pour plus de détails sur ces questions, je renvoie les personnes
+  intéressées au <a href="https://hal.science/hal-05782348/document">guide</a>
+  que j'ai récemment publié.
+
+<p>Cet inventaire ne prétend pas être complet. Je sais par exemple
+  que le projet Chronospédia a réalisé des scans 3D
+  d'un certain nombre d'horloges de musées, sans qu'ils figurent sur
+  le site du projet. Ils ne sont donc pas inclus ici et leur nombre exact
+  n'est pas connu. J'ai aussi connaissance de certains modèles
+  qui n'ont jamais été mentionnés publiquement. Je ne les ai de ce fait
+  pas inclus, mais pourrais un jour les rajouter.
+
+<p>Chaque modèle a reçu un identifiant et j'ai essayé de regrouper
+  les modèles par créateur ou projet associé (dans le cas de Chronospédia).
+  Les modèles ont été présentés autant que possible sous forme chronologique,
+  mais il peut y avoir des anomalies. Les identifiants sont pérennes
+  et ne seront plus modifiés. Il pourrait éventuellement y avoir par la suite
+  des insertions à certains endroits de la liste.
+
+<p>J'ai distingué plusieurs catégories&nbsp;: les modélisations en CAO
+  (SolidWorks, Rhino, etc.), les modélisations en Blender,
+  et les scans 3D. Des correspondances peuvent exister entre ces catégories
+  puisque certains modèles ont été créés à partir de scans 3D, mais il peut
+  aussi arriver que des scans 3D soient réalisés après une modélisation.
+
+<p>En ce qui concerne la comptabilisation des modèles, j'ai laissé de côté
+  les scans 3D qui donnent une vision faussée des modélisations, puisqu'il
+  suffit de balayer un scanner pour réaliser des acquisitions 3D. Il n'y a pas
+  encore de travail de modélisation derrière, contrairement aux modèles
+  SolidWorks, Rhino, etc., ou Blender.
+
+<p>J'ai essayé d'éviter de donner des informations incorrectes
+  ou incertaines, notamment en ce qui concerne les dates. De manière générale,
+  il vaut mieux éviter de prendre pour argent comptant les dates données
+  par les musées, les collectionneurs, etc., car on ne connaît que
+  rarement leurs sources. Il vaut mieux dire que «&nbsp;le musée indique
+  telle date&nbsp;» et ne pas contribuer à rendre vraies des informations
+  pour lesquelles on ne dispose en fait d'aucune certitude.
+  J'ai en particulier évité de reprendre les datations de Pierre Ginestet
+  et je préfère des fourchettes beaucoup plus larges que des datations
+  faussement exactes.
+
+<p>Il y a enfin des incertitudes en ce qui concerne les auteurs
+  des modèles 3D, en particulier pour le projet Chronospédia qui
+  a fait intervenir beaucoup d'élèves du lycée Diderot, sans que l'on
+  sache précisément qui a fait quoi. Certaines de ces informations
+  seront peut-être corrigées par la suite.
+<nav class="toc" aria-label="Sommaire des collections">
+<table>
+<caption>Collections</caption>
+<tbody>
+<tr><td><a href="#collection-1">Michel Dumain</a></td><td>7 modèles</td></tr>
+<tr><td><a href="#collection-2">Denis Roegel</a></td><td>4 modèles</td></tr>
+<tr><td><a href="#collection-3">Chronospédia</a></td><td>14 modèles</td></tr>
+<tr><td><a href="#collection-4">Prêtre</a></td><td>2 modèles</td></tr>
+<tr><td><a href="#collection-5">Patrick Favrichon</a></td><td>1 modèle </td></tr>
+<tr><td><a href="#collection-6">Silvio Marugg</a></td><td>1 modèle </td></tr>
+<tr><td><a href="#collection-7">Lycée Diderot</a></td><td>1 modèle </td></tr>
+<tr><td><a href="#collection-8">Eliott Colinge</a></td><td>4 modèles</td></tr>
+</tbody></table></nav>
+<section aria-labelledby="collection-1">
+<div class="group"><h2 id="collection-1">Michel Dumain</h2><span>7 modèles</span></div>
+<div class="wrap"><table class="catalogue">
+<thead><tr><th>Identifiant</th><th>Miniature</th><th>Modèle et horloge</th><th>Informations</th></tr></thead>
+<tbody>
+<tr>
+<td class="id">MD-1</td>
+<td class="thumbcell"><a class="thumb" href="thumbs/dumain/prost-freres-mairie-morez.jpg" target="_blank" rel="noopener"><img src="thumbs/dumain/prost-freres-mairie-morez.jpg" alt="Miniature du modèle MD-1" loading="lazy"></a></td>
+<td class="model"><h3>horloge Prost (1899) de la mairie de Morez (39)</h3><p class="desc"><span class="label">Description :</span> horloge appartenant à la mairie de Morez et exposée au musée de la lunette à Morez
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Michel Dumain</div><div><strong>Logiciel :</strong> Rhino</div><div><strong>Modélisation :</strong> 2013</div><div><strong>Type :</strong> CAO</div></div></td>
+</tr>
+<tr>
+<td class="id">MD-2</td>
+<td class="thumbcell"><a class="thumb" href="thumbs/dumain/prost-freres-salins-les-bains.jpg" target="_blank" rel="noopener"><img src="thumbs/dumain/prost-freres-salins-les-bains.jpg" alt="Miniature du modèle MD-2" loading="lazy"></a></td>
+<td class="model"><h3>horloge Prost (1897) de l&#x27;église St Jean-Baptiste de Salins-les-bains (39)
+</h3><p class="desc"><span class="label">Description :</span> cette horloge a été vendue en 2012 par le diocèse à l&#x27;association d&#x27;horlogerie comtoise
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Michel Dumain</div><div><strong>Logiciel :</strong> Rhino</div><div><strong>Modélisation :</strong> 2015</div><div><strong>Type :</strong> CAO</div></div></td>
+</tr>
+<tr>
+<td class="id">MD-3</td>
+<td class="thumbcell"><a class="thumb" href="thumbs/dumain/septmoncel.jpg" target="_blank" rel="noopener"><img src="thumbs/dumain/septmoncel.jpg" alt="Miniature du modèle MD-3" loading="lazy"></a></td>
+<td class="model"><h3>horloge Mayet (1718) de Septmoncel (39)</h3><p class="desc"><span class="label">Description :</span> horloge construite par Pierre-Paul Mayet à Morbier ; restaurée par Michel Dumain
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Michel Dumain</div><div><strong>Logiciel :</strong> Rhino</div><div><strong>Modélisation :</strong> 2019</div><div><strong>Type :</strong> CAO</div></div></td>
+</tr>
+<tr>
+<td class="id">MD-4</td>
+<td class="thumbcell"><a class="thumb" href="thumbs/dumain/bailly-comte-usine-morez.jpg" target="_blank" rel="noopener"><img src="thumbs/dumain/bailly-comte-usine-morez.jpg" alt="Miniature du modèle MD-4" loading="lazy"></a></td>
+<td class="model"><h3>horloge Bailly-Comte d&#x27;une usine de Morez (39)</h3><p class="desc"><span class="label">Description :</span> l&#x27;usine de Morez a fait don de cette horloge à l&#x27;association d&#x27;horlogerie comtoise
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Michel Dumain</div><div><strong>Logiciel :</strong> Rhino</div><div><strong>Modélisation :</strong> 2019</div><div><strong>Type :</strong> CAO</div></div></td>
+</tr>
+<tr>
+<td class="id">MD-5</td>
+<td class="thumbcell"><a class="thumb" href="thumbs/dumain/terraillon-equevillon.jpg" target="_blank" rel="noopener"><img src="thumbs/dumain/terraillon-equevillon.jpg" alt="Miniature du modèle MD-5" loading="lazy"></a></td>
+<td class="model"><h3>horloge Terraillon-Petijean (1911) de l&#x27;école d&#x27;Équevillon (39)</h3><p class="note"><span class="label">Note :</span> cette horloge fonctionne toujours dans son école (2026)</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Michel Dumain</div><div><strong>Logiciel :</strong> Rhino</div><div><strong>Modélisation :</strong> 2020</div><div><strong>Type :</strong> CAO</div></div></td>
+</tr>
+<tr>
+<td class="id">MD-6</td>
+<td class="thumbcell"><a class="thumb" href="thumbs/dumain/gendrey.jpg" target="_blank" rel="noopener"><img src="thumbs/dumain/gendrey.jpg" alt="Miniature du modèle MD-6" loading="lazy"></a></td>
+<td class="model"><h3>horloge Bailly-Comte de Gendrey (39)</h3></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Michel Dumain</div><div><strong>Logiciel :</strong> Rhino</div><div><strong>Modélisation :</strong> 2024</div><div><strong>Type :</strong> CAO</div></div><div class="docs"><div class="docs-title">Documentation</div><ul><li><a href="http://horlogerie-comtoise.fr/docs/Sonnerie-horloge-Bailly-Comte1855.pdf" target="_blank" rel="noopener">Fonctionnement de la sonnerie</a></li></ul></div></td>
+</tr>
+<tr>
+<td class="id">MD-7</td>
+<td class="thumbcell"><a class="thumb" href="thumbs/dumain/FerneyVoltaire.jpg" target="_blank" rel="noopener"><img src="thumbs/dumain/FerneyVoltaire.jpg" alt="Miniature du modèle MD-7" loading="lazy"></a></td>
+<td class="model"><h3>horloge du château de Ferney-Voltaire (01)</h3></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Michel Dumain</div><div><strong>Logiciel :</strong> Rhino</div><div><strong>Modélisation :</strong> 2026</div><div><strong>Type :</strong> CAO</div></div></td>
+</tr>
+</tbody></table></div>
+</section>
+<section aria-labelledby="collection-2">
+<div class="group"><h2 id="collection-2">Denis Roegel</h2><span>4 modèles</span></div>
+<div class="wrap"><table class="catalogue">
+<thead><tr><th>Identifiant</th><th>Miniature</th><th>Modèle et horloge</th><th>Informations</th></tr></thead>
+<tbody>
+<tr>
+<td class="id">DR-1</td>
+<td class="thumbcell"><a class="thumb" href="thumbs/dr/lunar-panel.jpg" target="_blank" rel="noopener"><img src="thumbs/dr/lunar-panel.jpg" alt="Miniature du modèle DR-1" loading="lazy"></a></td>
+<td class="model"><h3>Rittenhouse orrery, Philadelphie (partie lunarium) (c1771)</h3><p class="desc"><span class="label">Description :</span> il s&#x27;agit de l&#x27;une des deux parties du planétaire (orrery) construit par David Rittenhouse (1732–1796) vers 1770-1771
+</p><p class="note"><span class="label">Note :</span> cette modélisation a été faite en 2019, mais n&#x27;a été citée qu&#x27;à partir de 2026 ; l&#x27;autre partie de ce planétaire a été modélisée en 2024-2026 (DR-4)
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Denis Roegel</div><div><strong>Logiciel :</strong> DRCAD</div><div><strong>Modélisation :</strong> 2019</div><div><strong>Type :</strong> CAO</div></div><div class="docs"><div class="docs-title">Documentation</div><ul><li><a href="https://roegeld.github.io/rittenhouse" target="_blank" rel="noopener">Description du modèle 3D</a></li></ul></div></td>
+</tr>
+<tr>
+<td class="id">DR-2</td>
+<td class="thumbcell"><a class="thumb" href="thumbs/dr/notre-dame.jpg" target="_blank" rel="noopener"><img src="thumbs/dr/notre-dame.jpg" alt="Miniature du modèle DR-2" loading="lazy"></a></td>
+<td class="model"><h3>ancienne horloge Collin de Notre-Dame de Paris (1867)</h3><p class="desc"><span class="label">Description :</span> horloge d&#x27;Armand-François Collin (1822-1895) détruite le 15 avril 2019 lors de l&#x27;incendie de la cathédrale Notre-Dame de Paris
+</p><p class="note"><span class="label">Note :</span> cette modélisation a aussi conduit à la réalisation d&#x27;animations, d&#x27;applications Android et d&#x27;une maquette à l&#x27;échelle 1/3
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Denis Roegel</div><div><strong>Logiciel :</strong> DRCAD</div><div><strong>Modélisation :</strong> 2020</div><div><strong>Type :</strong> CAO</div></div><a class="viewer" href="https://horloges.github.io/3D/notredame.html" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div class="docs"><div class="docs-title">Documentation</div><ul><li><a href="https://fr.wikipedia.org/wiki/Horloge_Collin_de_Notre-Dame_de_Paris" target="_blank" rel="noopener">Page Wikipédia</a></li><li><a href="https://sites.google.com/view/horlogenotredame" target="_blank" rel="noopener">Présentation du modèle 3D</a></li><li><a href="https://apkpure.com/paris-notre-dame-clock/com.RoegelSoftware.NDPClock" target="_blank" rel="noopener">Application Android</a></li><li><a href="https://www.youtube.com/@horlogenotredame" target="_blank" rel="noopener">Animations du modèle 3D</a></li><li><a href="https://horloges.github.io/3D/roegel2022virtual-museum.pdf" target="_blank" rel="noopener">Article sur la réalité virtuelle</a></li></ul></div><div class="extra"><div><strong>Fichiers :</strong> <a href="https://github.com/roegeld/notredame" target="_blank" rel="noopener">STEP et autres</a></div></div></td>
+</tr>
+<tr>
+<td class="id">DR-3</td>
+<td class="thumbcell"><a class="thumb" href="thumbs/dr/delvart.jpg" target="_blank" rel="noopener"><img src="thumbs/dr/delvart.jpg" alt="Miniature du modèle DR-3" loading="lazy"></a></td>
+<td class="model"><h3>planétaire de l&#x27;horloge astronomique de Delvart (1849)</h3><p class="desc"><span class="label">Description :</span> l’abbé Delvart, curé de Zouafques, a conçu cette horloge qui est aujourd&#x27;hui conservée au Musée International d&#x27;Horlogerie (MIH) à La Chaux-de-Fonds (Suisse)
+</p><p class="note"><span class="label">Note :</span> l&#x27;horloge a peut-être été entièrement modélisée en 3D par Clovis Besnard (MIH), mais sans que beaucoup de détails aient été rendus accessibles
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Denis Roegel</div><div><strong>Logiciel :</strong> DRCAD</div><div><strong>Modélisation :</strong> 2024</div><div><strong>Type :</strong> CAO</div></div><div class="docs"><div class="docs-title">Documentation</div><ul><li><span class="ref">Denis Roegel: Delvart’s astronomical clock (1849) --- An analysis of its orrery, Horological Science Newsletter (NAWCC Chapter 161),  2024, issue 2, p. 2-42
+       
+</span></li></ul></div></td>
+</tr>
+<tr>
+<td class="id">DR-4</td>
+<td class="thumbcell"><a class="thumb" href="thumbs/dr/planet-panel.jpg" target="_blank" rel="noopener"><img src="thumbs/dr/planet-panel.jpg" alt="Miniature du modèle DR-4" loading="lazy"></a></td>
+<td class="model"><h3>Rittenhouse orrery, Philadelphie (partie planétaire) (c1771)</h3><p class="desc"><span class="label">Description :</span> il s&#x27;agit de l&#x27;une des deux parties du planétaire (orrery) construit par David Rittenhouse (1732–1796) vers 1770-1771
+</p><p class="note"><span class="label">Note :</span> l&#x27;autre partie a été modélisée en 2019</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Denis Roegel</div><div><strong>Logiciel :</strong> DRCAD</div><div><strong>Modélisation :</strong> 2024-2026</div><div><strong>Type :</strong> CAO</div></div><div class="docs"><div class="docs-title">Documentation</div><ul><li><a href="https://roegeld.github.io/rittenhouse" target="_blank" rel="noopener">Description du modèle 3D</a></li></ul></div></td>
+</tr>
+</tbody></table></div>
+</section>
+<section aria-labelledby="collection-3">
+<div class="group"><h2 id="collection-3">Chronospédia</h2><span>14 modèles (hors scans 3D)</span></div>
+<div class="wrap"><table class="catalogue">
+<thead><tr><th>Identifiant</th><th>Miniature</th><th>Modèle et horloge</th><th>Informations</th></tr></thead>
+<tbody>
+<tr>
+<td class="id">CP-1</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/f6b40f499c3aed6f93e9d2fb1bd7d16ed96f0a23.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/f6b40f499c3aed6f93e9d2fb1bd7d16ed96f0a23.jpg" alt="Miniature du modèle CP-1" loading="lazy"></a></td>
+<td class="model"><h3>horloge d&#x27;édifice de l&#x27;Encyclopédie de Diderot et d&#x27;Alembert</h3><p class="desc"><span class="label">Description :</span> horloge décrite dans l&#x27;Encyclopédie de Diderot et d&#x27;Alembert
+</p><p class="note"><span class="label">Note :</span> les auteurs de Chronospédia affirment que cette horloge n&#x27;a jamais existé, et qu&#x27;elle aurait été une conception de Julien Le Roy, mais tout indique qu&#x27;elle était de Lepaute et qu&#x27;elle a bien existé ; il s&#x27;agissait sans doute de l&#x27;horloge qui se trouvait au Palais du Luxembourg à Paris (cf. Roegel 2026)
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Sébastien Lucchetti</div><div><strong>Logiciel :</strong> SolidWorks</div><div><strong>Modélisation :</strong> 2015</div><div><strong>Type :</strong> CAO</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28547" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div class="docs"><div class="docs-title">Documentation</div><ul><li><a href="https://enccre.academie-sciences.fr/encyclopedie/planche/v25-x18?p=v25-g213&amp;vp=y&amp;" target="_blank" rel="noopener">Encyclopédie</a></li><li><span class="ref">Denis Roegel: The horizontal turret clock in Diderot and d’Alembert’s Encyclopédie, Antiquarian Horology, vol. 47, no. 2, June 2026, pp. 226-233.
+           
+</span></li></ul></div></td>
+</tr>
+<tr>
+<td class="id">CP-2</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/bec2742bd3740722c8b45cb50a7ea0a863baf0e2.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/bec2742bd3740722c8b45cb50a7ea0a863baf0e2.jpg" alt="Miniature du modèle CP-2" loading="lazy"></a></td>
+<td class="model"><h3>horloge Wagner/Borrel du château de Vaux-le-Vicomte</h3><p class="desc"><span class="label">Description :</span> il s&#x27;agit apparemment d&#x27;une horloge de Jean Wagner installée par G. Borrel, vraisemblablement la seconde vie d&#x27;une horloge anciennement installée ailleurs
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Sébastien Lucchetti</div><div><strong>Logiciel :</strong> SolidWorks</div><div><strong>Modélisation :</strong> 2017</div><div><strong>Type :</strong> CAO</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28563" target="_blank" rel="noopener">Visualiser le modèle ↗</a></td>
+</tr>
+<tr>
+<td class="id">CP-3</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/c5cca22e3f5041b0de4df5e397a3c5c95adddef1.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/c5cca22e3f5041b0de4df5e397a3c5c95adddef1.jpg" alt="Miniature du modèle CP-3" loading="lazy"></a></td>
+<td class="model"><h3>horloge de l&#x27;hôtel de ville de Cluses</h3><p class="desc"><span class="label">Description :</span> horloge de Charles Poncet (1868-1942)</p><p class="note"><span class="label">Note :</span> il y a une horloge presque identique à Aix-en-Provence
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Sébastien Lucchetti</div><div><strong>Logiciel :</strong> SolidWorks</div><div><strong>Modélisation :</strong> 2018</div><div><strong>Type :</strong> CAO</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28585" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div class="docs"><div class="docs-title">Documentation</div><ul><li><span class="ref">Charles Poncet: Sonneries d&#x27;horloges et de montres, 1942</span></li><li><a href="https://124d566b-1a13-49a2-bac5-75552e386ac9.filesusr.com/ugd/d89ba0_5f145726a09945e8ac63e06c76c20f6f.pdf" target="_blank" rel="noopener">Denis Roegel : The electromechanical clock of the city hall in Cluses and its restoration, 2021</a></li></ul></div></td>
+</tr>
+<tr>
+<td class="id">CP-4</td>
+<td class="thumbcell"><a class="thumb" href="thumbs/cp/mafra-nord.jpg" target="_blank" rel="noopener"><img src="thumbs/cp/mafra-nord.jpg" alt="Miniature du modèle CP-4" loading="lazy"></a></td>
+<td class="model"><h3>horloge de la tour nord du Palais de Mafra (Portugal), c1730</h3><p class="desc"><span class="label">Description :</span> horloge construite par les horlogers wallons Debefve (de Beef), probablement Gilles Debefve (1694-1763) et Jean Debefve (1697-17??)
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Sébastien Lucchetti</div><div><strong>Logiciel :</strong> SolidWorks</div><div><strong>Modélisation :</strong> 2019</div><div><strong>Type :</strong> CAO</div></div><div class="visual"><strong>Visualisation :</strong> plus en ligne</div><div class="docs"><div class="docs-title">Documentation</div><ul><li><a href="https://horloges.github.io/mafra/nord.html" target="_blank" rel="noopener">Description du modèle 3D</a></li></ul></div></td>
+</tr>
+<tr>
+<td class="id">CP-5</td>
+<td class="thumbcell"><a class="thumb" href="thumbs/cp/mafra-sud.jpg" target="_blank" rel="noopener"><img src="thumbs/cp/mafra-sud.jpg" alt="Miniature du modèle CP-5" loading="lazy"></a></td>
+<td class="model"><h3>horloge de la tour sud du Palais de Mafra (Portugal), c1730</h3><p class="desc"><span class="label">Description :</span> horloge construite par les horlogers wallons Debefve (de Beef), probablement Gilles Debefve (1694-1763) et Jean Debefve (1697-17??)
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Sébastien Lucchetti</div><div><strong>Logiciel :</strong> SolidWorks</div><div><strong>Modélisation :</strong> 2019</div><div><strong>Type :</strong> CAO</div></div><div class="visual"><strong>Visualisation :</strong> plus en ligne</div><div class="docs"><div class="docs-title">Documentation</div><ul><li><a href="https://horloges.github.io/mafra/sud.html" target="_blank" rel="noopener">Description du modèle 3D</a></li></ul></div></td>
+</tr>
+<tr>
+<td class="id">CP-6</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/6fd4b9a28a5a6de56c4b011e11b83779fc824e67.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/6fd4b9a28a5a6de56c4b011e11b83779fc824e67.jpg" alt="Miniature du modèle CP-6" loading="lazy"></a></td>
+<td class="model"><h3>ancienne horloge de l&#x27;hôtel de ville de La Mure (Isère)</h3><p class="desc"><span class="label">Description :</span> horloge Odobey (1892), exposée au musée Matheysin, La Mure (Isère)
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Sébastien Lucchetti ou Laurent Poirot</div><div><strong>Logiciel :</strong> SolidWorks</div><div><strong>Modélisation :</strong> 2022</div><div><strong>Type :</strong> CAO</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/25405" target="_blank" rel="noopener">Visualiser le modèle ↗</a></td>
+</tr>
+<tr>
+<td class="id">CP-7</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/f147bb49e8aed8271f266e55968cd176153b920b.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/f147bb49e8aed8271f266e55968cd176153b920b.jpg" alt="Miniature du modèle CP-7" loading="lazy"></a></td>
+<td class="model"><h3>horloge comtoise d&#x27;édifice</h3><p class="desc"><span class="label">Description :</span> horloge exposée au musée Paccard</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Sébastien Lucchetti</div><div><strong>Logiciel :</strong> SolidWorks</div><div><strong>Modélisation :</strong> ?</div><div><strong>Type :</strong> CAO</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/13672" target="_blank" rel="noopener">Visualiser le modèle ↗</a></td>
+</tr>
+<tr>
+<td class="id">CP-8</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/37b105e584bd44073247472819bdeb351cb42859.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/37b105e584bd44073247472819bdeb351cb42859.jpg" alt="Miniature du modèle CP-8" loading="lazy"></a></td>
+<td class="model"><h3>ancienne horloge Cretin-Lange de l&#x27;école communale de Courzieu (69)</h3><p class="desc"><span class="label">Description :</span> horloge Cretin-Lange</p></td>
+<td class="info"><div class="meta"><div><strong>Auteurs du modèle :</strong> Benjamin Foëx, Laurent Poirot</div><div><strong>Logiciel :</strong> SolidWorks</div><div><strong>Modélisation :</strong> ?</div><div><strong>Type :</strong> CAO</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28606" target="_blank" rel="noopener">Visualiser le modèle ↗</a></td>
+</tr>
+<tr>
+<td class="id">CP-9</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/7fd665861479c39d2507e8e1bcab1e42dc040fef.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/7fd665861479c39d2507e8e1bcab1e42dc040fef.jpg" alt="Miniature du modèle CP-9" loading="lazy"></a></td>
+<td class="model"><h3>Horloge en cage</h3><p class="desc"><span class="label">Description :</span> horloge exposée au musée du temps, Besançon</p></td>
+<td class="info"><div class="meta"><div><strong>Auteurs du modèle :</strong> Jonathan Manane-Plathey, Laurent Poirot</div><div><strong>Logiciel :</strong> SolidWorks</div><div><strong>Modélisation :</strong> ?</div><div><strong>Type :</strong> CAO</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28602" target="_blank" rel="noopener">Visualiser le modèle ↗</a></td>
+</tr>
+<tr>
+<td class="id">CP-10</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/bc528863b77a76a09fe9c0a71faa90b78e1eae3b.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/bc528863b77a76a09fe9c0a71faa90b78e1eae3b.jpg" alt="Miniature du modèle CP-10" loading="lazy"></a></td>
+<td class="model"><h3>Horloge en cage</h3><p class="desc"><span class="label">Description :</span> horloge exposée au musée Paccard</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Logiciel :</strong> SolidWorks</div><div><strong>Modélisation :</strong> ?</div><div><strong>Type :</strong> CAO</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28595" target="_blank" rel="noopener">Visualiser le modèle ↗</a></td>
+</tr>
+<tr>
+<td class="id">CP-11</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/99f4ad4c87c6da2958c55a3b9ee007c30e40ca3c.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/99f4ad4c87c6da2958c55a3b9ee007c30e40ca3c.jpg" alt="Miniature du modèle CP-11" loading="lazy"></a></td>
+<td class="model"><h3>horloge Odobey</h3><p class="desc"><span class="label">Description :</span> horloge exposée au musée Paccard</p></td>
+<td class="info"><div class="meta"><div><strong>Auteurs du modèle :</strong> Hugo Garel, Laurent Poirot</div><div><strong>Logiciel :</strong> SolidWorks</div><div><strong>Modélisation :</strong> ?</div><div><strong>Type :</strong> CAO</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28542" target="_blank" rel="noopener">Visualiser le modèle ↗</a></td>
+</tr>
+<tr>
+<td class="id">CP-12</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/13121691897cfd3c1a28a7b841407ad7bd722cef.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/13121691897cfd3c1a28a7b841407ad7bd722cef.jpg" alt="Miniature du modèle CP-12" loading="lazy"></a></td>
+<td class="model"><h3>horloge cage</h3><p class="desc"><span class="label">Description :</span> cette horloge faisait partie de la collection de Pierre Ginestet (numéro 14 de la série d&#x27;articles dans le bulletin de l&#x27;AFAHA) ; elle est aujourd&#x27;hui conservée dans les réserves du musée Paul Dupuy, Toulouse
+</p><p class="note"><span class="label">Note :</span> aussi scan 3D, cf. CP-S-1-18, le modèle SolidWorks a été réalisé à partir du scan 3D
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteurs du modèle :</strong> Mathilde Boyer, Cassandre Cellier, Maxime Challe, Achilles Chambolle-Solaz, Gabriel Gadonna, Félicien Godart, Roméo Janacek, Gabriel Lin-Chan, Edith Rivière, Laurent Poirot</div><div><strong>Logiciel :</strong> SolidWorks</div><div><strong>Modélisation :</strong> 2024</div><div><strong>Type :</strong> CAO</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/23467" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div><strong>Codes :</strong> Ginestet/14, CP/Ginestet/23</div><div><strong>Relations :</strong> CP-S-1-18</div></td>
+</tr>
+<tr>
+<td class="id">CP-13</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/1981520cd16e1216b51cb81c89e9c5e14b0c7596.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/1981520cd16e1216b51cb81c89e9c5e14b0c7596.jpg" alt="Miniature du modèle CP-13" loading="lazy"></a></td>
+<td class="model"><h3>horloge d&#x27;édifice Howard (1842?)</h3><p class="desc"><span class="label">Description :</span> horloge exposée au musée de la NAWCC, Columbia, États-Unis ; l&#x27;horloge serait de 1842, mais c&#x27;est à confirmer
+</p><p class="note"><span class="label">Note :</span> aussi scan 3D, cf. CP-S-2-1, le modèle SolidWorks a été réalisé à partir du scan 3D ; un certain nombre d&#x27;autres horloges ont été scannées dans ce musée, mais les détails n&#x27;ont pas été rendus publics
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteurs du modèle :</strong> Talal Ibrahim, Thomas Pothier, Laurent Poirot</div><div><strong>Logiciel :</strong> SolidWorks</div><div><strong>Modélisation :</strong> 2025</div><div><strong>Type :</strong> CAO</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/23786" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div><strong>Relations :</strong> CP-S-2-1</div></td>
+</tr>
+<tr>
+<td class="id">CP-14</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/bb27483b7032a83cfc2f336c0a710148e32f646b.png" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/bb27483b7032a83cfc2f336c0a710148e32f646b.png" alt="Miniature du modèle CP-14" loading="lazy"></a></td>
+<td class="model"><h3>Horloge Collette (1763), église Notre-Dame de Versailles</h3><p class="desc"><span class="label">Description :</span> cette horloge se trouvait démontée dans le clocher de l&#x27;église et a été descendue vers 2010 puis entreposée dans un garage ; elle a été sommairement examinée en octobre 2021 par Bernard Draux et a été mentionnée dans les journaux ; quelques jours plus tard, Denis Roegel l&#x27;a examinée, a fait des relevés et a fait une première reconstitution de l&#x27;horloge ; elle a ensuite été déplacée dans un autre local, puis en 2025 découverte par l&#x27;équipe de Chronospédia qui s&#x27;est proposée de la remonter et de la modéliser en 3D ; par ailleurs, Eliott Colinge a réalisé une animation de l&#x27;horloge en Blender, à partir du modèle 3D de Laurent Poirot.
+</p><p class="note"><span class="label">Note :</span> la description de l&#x27;horloge par l&#x27;équipe de Chronospédia affirme qu&#x27;elle aurait été faite à la demande de Louis XV, c&#x27;est déjà ce que disait l&#x27;article du Parisien d&#x27;octobre 2021, mais rien ne vient confirmer cette attribution.
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Logiciel :</strong> SolidWorks</div><div><strong>Modélisation :</strong> 2026</div><div><strong>Type :</strong> CAO</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28776" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div class="docs"><div class="docs-title">Documentation</div><ul><li>Denis Roegel : Description préliminaire de l&#x27;ancienne horloge de l&#x27;église Notre-Dame de Versailles (1763), 2021, Archives municipales de Versailles, BR709</li><li><a href="https://124d566b-1a13-49a2-bac5-75552e386ac9.filesusr.com/ugd/d89ba0_759bd2619ce340c29cc9db8ad961229e.pdf" target="_blank" rel="noopener">Denis Roegel : Preliminary description of the old clock of Notre-Dame Church in Versailles (1763) --- First part: before the restoration, February 6, 2026</a></li></ul></div><div><strong>Relations :</strong> CP-S-3-3</div></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-1</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/530eb34b0e6a70598f7ab3984446099f709ffa04.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/530eb34b0e6a70598f7ab3984446099f709ffa04.jpg" alt="Miniature du modèle CP-S-1-1" loading="lazy"></a></td>
+<td class="model"><h3>horloge Abadie (1836)</h3><p class="desc"><span class="label">Description :</span> horloge  Abadie père et fils, Toulouse, 1836, exposée au musée Paul Dupuy, Toulouse
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> c29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://chronospedia.com/s/chronospedia/item/28639" target="_blank" rel="noopener">Visualiser le modèle ↗</a></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-2</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/23c9da483cb2103fa21e89d4da07a5e608a9a12b.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/23c9da483cb2103fa21e89d4da07a5e608a9a12b.jpg" alt="Miniature du modèle CP-S-1-2" loading="lazy"></a></td>
+<td class="model"><h3>horloge Gaston Guignan</h3><p class="desc"><span class="label">Description :</span> horloge Gaston Guignan exposée au musée Paul Dupuy, Toulouse</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> c29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28648" target="_blank" rel="noopener">Visualiser le modèle ↗</a></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-3</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/1b50926b0a3710e24f9b73309b1b1938ba020fbe.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/1b50926b0a3710e24f9b73309b1b1938ba020fbe.jpg" alt="Miniature du modèle CP-S-1-3" loading="lazy"></a></td>
+<td class="model"><h3>horloge Laurendeau et Guignan (1857)</h3><p class="desc"><span class="label">Description :</span> horloge Laurendeau et Guignan, Bordeaux, 1857, exposée au musée Paul Dupuy, Toulouse
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> c29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28653" target="_blank" rel="noopener">Visualiser le modèle ↗</a></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-4</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/64ff9d37966575b405449f9234830173f5bbd20b.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/64ff9d37966575b405449f9234830173f5bbd20b.jpg" alt="Miniature du modèle CP-S-1-4" loading="lazy"></a></td>
+<td class="model"><h3>horloge Château père et fils</h3><p class="desc"><span class="label">Description :</span> horloge Château père et fils exposée au musée Paul Dupuy, Toulouse
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> c29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://chronospedia.com/s/chronospedia/item/28643" target="_blank" rel="noopener">Visualiser le modèle ↗</a></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-5</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/7f88cb4b0c6d0cd83accd0fba61d0c03a6755d5d.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/7f88cb4b0c6d0cd83accd0fba61d0c03a6755d5d.jpg" alt="Miniature du modèle CP-S-1-5" loading="lazy"></a></td>
+<td class="model"><h3>horloge Bailly-Comte ou Cretin-l&#x27;Ange</h3><p class="desc"><span class="label">Description :</span> cette horloge faisait partie de la collection de Pierre Ginestet (numéro 4/1 de la série d&#x27;articles dans le bulletin de l&#x27;AFAHA) ; elle est aujourd&#x27;hui conservée dans les réserves du musée Paul Dupuy, Toulouse
+</p><p class="note"><span class="label">Note :</span> pour une raison inconnue, le projet Chronospédia a attribué à cette horloge un numéro différent de celui des articles de Ginestet
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> c29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://chronospedia.com/s/chronospedia/item/28671" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div><strong>Codes :</strong> Ginestet/4-1, CP/Ginestet/07</div></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-6</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/2b3b96ac46f8fc81a94514e76b416999c06cc5c7.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/2b3b96ac46f8fc81a94514e76b416999c06cc5c7.jpg" alt="Miniature du modèle CP-S-1-6" loading="lazy"></a></td>
+<td class="model"><h3>horloge Fumey (1875 ?)</h3><p class="desc"><span class="label">Description :</span> cette horloge faisait partie de la collection de Pierre Ginestet (numéro 5 de la série d&#x27;articles dans le bulletin de l&#x27;AFAHA) ; elle est aujourd&#x27;hui conservée dans les réserves du musée Paul Dupuy, Toulouse ; cette horloge serait de 1875 d&#x27;après un ouvrage d&#x27;histoire locale consulté par Pierre Ginestet, mais on n&#x27;en connaît pas la provenance exacte, Ginestet ne l&#x27;ayant pas donnée.
+</p><p class="note"><span class="label">Note :</span> pour une raison inconnue, le projet Chronospédia a attribué à cette horloge un numéro différent de celui des articles de Ginestet
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> c29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28684" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div><strong>Codes :</strong> Ginestet/5, CP/Ginestet/18</div></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-7</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/2e97878eafde03e6f5781f127deac548286be02a.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/2e97878eafde03e6f5781f127deac548286be02a.jpg" alt="Miniature du modèle CP-S-1-7" loading="lazy"></a></td>
+<td class="model"><h3>horloge Laguerre (1833)</h3><p class="desc"><span class="label">Description :</span> cette horloge faisait partie de la collection de Pierre Ginestet (numéro 6 de la série d&#x27;articles dans le bulletin de l&#x27;AFAHA) ; elle est aujourd&#x27;hui conservée dans les réserves du musée Paul Dupuy, Toulouse
+</p><p class="note"><span class="label">Note :</span> pour une raison inconnue, le projet Chronospédia a attribué à cette horloge un numéro différent de celui des articles de Ginestet
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> c29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28661" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div><strong>Codes :</strong> Ginestet/6, CP/Ginestet/06</div></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-8</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/99c1c6645e51c5e5b96e18be05d2c42c27cd69bb.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/99c1c6645e51c5e5b96e18be05d2c42c27cd69bb.jpg" alt="Miniature du modèle CP-S-1-8" loading="lazy"></a></td>
+<td class="model"><h3>horloge d&#x27;édifice</h3><p class="desc"><span class="label">Description :</span> cette horloge faisait partie de la collection de Pierre Ginestet (numéro 7 de la série d&#x27;articles dans le bulletin de l&#x27;AFAHA) ; elle est aujourd&#x27;hui conservée dans les réserves du musée Paul Dupuy, Toulouse
+</p><p class="note"><span class="label">Note :</span> pour une raison inconnue, le projet Chronospédia a attribué à cette horloge un numéro différent de celui des articles de Ginestet
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> c29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28680" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div><strong>Codes :</strong> Ginestet/7, CP/Ginestet/17</div></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-9</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/4818d0e61581a027c0f216ecb6b6798059ff171c.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/4818d0e61581a027c0f216ecb6b6798059ff171c.jpg" alt="Miniature du modèle CP-S-1-9" loading="lazy"></a></td>
+<td class="model"><h3>horloge Mengarduque (1903)</h3><p class="desc"><span class="label">Description :</span> horloge Mengarduque ; cette horloge faisait partie de la collection de Pierre Ginestet (numéro 8 de la série d&#x27;articles dans le bulletin de l&#x27;AFAHA) ; elle est aujourd&#x27;hui conservée dans les réserves du musée Paul Dupuy, Toulouse
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> c29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://chronospedia.com/s/chronospedia/item/28635" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div class="docs"><div class="docs-title">Documentation</div><ul><li><a href="https://www.2a31.net/pb_numerisees/pb_182_txt.pdf" target="_blank" rel="noopener">Howard Bradley: La dynastie Mengarduque, deux cents ans de fabrication d’horloges d’édifices en Luchonnais, 2012
+</a></li><li><a href="https://www.horloge-edifice.fr/Horlogers/Mengarduque.htm" target="_blank" rel="noopener">site de Philippe Monot</a></li></ul></div><div><strong>Codes :</strong> Ginestet/8</div></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-10</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/7bee9dcee2ad1ccf61511f99bc8c19c4ddf4e0a7.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/7bee9dcee2ad1ccf61511f99bc8c19c4ddf4e0a7.jpg" alt="Miniature du modèle CP-S-1-10" loading="lazy"></a></td>
+<td class="model"><h3>horloge d&#x27;édifice</h3><p class="desc"><span class="label">Description :</span> cette horloge faisait partie de la collection de Pierre Ginestet (numéro 9 de la série d&#x27;articles dans le bulletin de l&#x27;AFAHA) ; elle est aujourd&#x27;hui conservée dans les réserves du musée Paul Dupuy, Toulouse
+</p><p class="note"><span class="label">Note :</span> pour une raison inconnue, le projet Chronospédia a attribué à cette horloge un numéro différent de celui des articles de Ginestet
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> c29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28697" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div><strong>Codes :</strong> Ginestet/9, CP/Ginestet/04</div></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-11</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/510070070be4f2d65bc42d736fd0b7eb48047bd4.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/510070070be4f2d65bc42d736fd0b7eb48047bd4.jpg" alt="Miniature du modèle CP-S-1-11" loading="lazy"></a></td>
+<td class="model"><h3>horloge d&#x27;édifice</h3><p class="desc"><span class="label">Description :</span> cette horloge faisait partie de la collection de Pierre Ginestet (numéro 10 de la série d&#x27;articles dans le bulletin de l&#x27;AFAHA) ; elle est aujourd&#x27;hui conservée dans les réserves du musée Paul Dupuy, Toulouse
+</p><p class="note"><span class="label">Note :</span> pour une raison inconnue, le projet Chronospédia a attribué à cette horloge un numéro différent de celui des articles de Ginestet
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> c29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28725" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div><strong>Codes :</strong> Ginestet/10, CP/Ginestet/24</div></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-12</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/1c325c8a8d8a35b5a13978c83246e1e090272a85.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/1c325c8a8d8a35b5a13978c83246e1e090272a85.jpg" alt="Miniature du modèle CP-S-1-12" loading="lazy"></a></td>
+<td class="model"><h3>horloge d&#x27;édifice</h3><p class="desc"><span class="label">Description :</span> cette horloge se trouvait dans une église des Hautes-Pyrénées ; elle a été achetée d&#x27;occasion en 1905 ; elle faisait partie de la collection de Pierre Ginestet (numéro 11 de la série d&#x27;articles dans le bulletin de l&#x27;AFAHA) et est aujourd&#x27;hui conservée dans les réserves du musée Paul Dupuy, Toulouse
+</p><p class="note"><span class="label">Note :</span> pour une raison inconnue, le projet Chronospédia a attribué à cette horloge un numéro différent de celui des articles de Ginestet
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> c29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28730" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div><strong>Codes :</strong> Ginestet/11, CP/Ginestet/25</div></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-13</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/b3424f66ad49c4ceb0ef684bd0b335085174fdd4.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/b3424f66ad49c4ceb0ef684bd0b335085174fdd4.jpg" alt="Miniature du modèle CP-S-1-13" loading="lazy"></a></td>
+<td class="model"><h3>horloge d&#x27;édifice</h3><p class="desc"><span class="label">Description :</span> cette horloge faisait partie de la collection de Pierre Ginestet (numéro 12 de la série d&#x27;articles dans le bulletin de l&#x27;AFAHA) ; elle est aujourd&#x27;hui conservée dans les réserves du musée Paul Dupuy, Toulouse
+</p><p class="note"><span class="label">Note :</span> pour une raison inconnue, le projet Chronospédia a attribué à cette horloge un numéro différent de celui des articles de Ginestet
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> c29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28701" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div><strong>Codes :</strong> Ginestet/12, CP/Ginestet/05</div></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-14</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/ab0916d0c0389fd4f07abbc2ef09638c75d22968.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/ab0916d0c0389fd4f07abbc2ef09638c75d22968.jpg" alt="Miniature du modèle CP-S-1-14" loading="lazy"></a></td>
+<td class="model"><h3>horloge d&#x27;édifice</h3><p class="desc"><span class="label">Description :</span> cette horloge faisait partie de la collection de Pierre Ginestet (numéro 13 de la série d&#x27;articles dans le bulletin de l&#x27;AFAHA) ; elle est aujourd&#x27;hui conservée dans les réserves du musée Paul Dupuy, Toulouse
+</p><p class="note"><span class="label">Note :</span> pour une raison inconnue, le projet Chronospédia a attribué à cette horloge un numéro différent de celui des articles de Ginestet
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> c29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28707" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div><strong>Codes :</strong> Ginestet/13, CP/Ginestet/20</div></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-15</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/ec6a1fdbfb621751a96bad74b2cc295698968a28.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/ec6a1fdbfb621751a96bad74b2cc295698968a28.jpg" alt="Miniature du modèle CP-S-1-15" loading="lazy"></a></td>
+<td class="model"><h3>horloge d&#x27;édifice</h3><p class="desc"><span class="label">Description :</span> cette horloge faisait partie de la collection de Pierre Ginestet (numéro 15 de la série d&#x27;articles dans le bulletin de l&#x27;AFAHA) ; elle est aujourd&#x27;hui conservée dans les réserves du musée Paul Dupuy, Toulouse
+</p><p class="note"><span class="label">Note :</span> pour une raison inconnue, le projet Chronospédia a attribué à cette horloge un numéro différent de celui des articles de Ginestet
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> c29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28713" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div><strong>Codes :</strong> Ginestet/15, CP/Ginestet/21</div></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-16</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/203db69b3e9c80407e254c11eeeec2887ad0b785.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/203db69b3e9c80407e254c11eeeec2887ad0b785.jpg" alt="Miniature du modèle CP-S-1-16" loading="lazy"></a></td>
+<td class="model"><h3>horloge d&#x27;édifice</h3><p class="desc"><span class="label">Description :</span> horloge conservée dans les réserves du musée Paul Dupuy, Toulouse ; elle ferait partie de l&#x27;ancienne collection de Pierre Ginestet, mais c&#x27;est à vérifier
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> c29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28675" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div><strong>Codes :</strong> CP/Ginestet/16</div></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-17</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/052f5177e124387524b1e840c8d54f31910e58ff.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/052f5177e124387524b1e840c8d54f31910e58ff.jpg" alt="Miniature du modèle CP-S-1-17" loading="lazy"></a></td>
+<td class="model"><h3>horloge d&#x27;édifice</h3><p class="desc"><span class="label">Description :</span> horloge conservée dans les réserves du musée Paul Dupuy, Toulouse ; elle ferait partie de l&#x27;ancienne collection de Pierre Ginestet, mais c&#x27;est à vérifier
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> 29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28720" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div><strong>Codes :</strong> CP/Ginestet/22</div></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-18</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/13121691897cfd3c1a28a7b841407ad7bd722cef.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/13121691897cfd3c1a28a7b841407ad7bd722cef.jpg" alt="Miniature du modèle CP-S-1-18" loading="lazy"></a></td>
+<td class="model"><h3>horloge cage</h3><p class="desc"><span class="label">Description :</span> horloge conservée dans les réserves du musée Paul Dupuy, Toulouse ; elle ferait partie de l&#x27;ancienne collection de Pierre Ginestet, mais c&#x27;est à vérifier
+</p><p class="note"><span class="label">Note :</span> modélisation en SolidWorks (CP-12) à partir du scan 3D</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> c29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/23467" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div><strong>Codes :</strong> CP/Ginestet/23</div><div><strong>Relations :</strong> CP-12</div></td>
+</tr>
+<tr>
+<td class="id">CP-S-1-19</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/33cebd84cdfd5c1635749593f17ab511d40d28c6.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/33cebd84cdfd5c1635749593f17ab511d40d28c6.jpg" alt="Miniature du modèle CP-S-1-19" loading="lazy"></a></td>
+<td class="model"><h3>horloge Château père et fils</h3><p class="desc"><span class="label">Description :</span> horloge Château père et fils (Inv. SN 2019.72), conservée dans les réserves du musée Paul Dupuy, Toulouse
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> c29/10/2024</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28657" target="_blank" rel="noopener">Visualiser le modèle ↗</a></td>
+</tr>
+<tr>
+<td class="id">CP-S-2-1</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/1981520cd16e1216b51cb81c89e9c5e14b0c7596.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/1981520cd16e1216b51cb81c89e9c5e14b0c7596.jpg" alt="Miniature du modèle CP-S-2-1" loading="lazy"></a></td>
+<td class="model"><h3>horloge d&#x27;édifice Howard (1842?)</h3><p class="desc"><span class="label">Description :</span> horloge exposée au musée de la NAWCC, Columbia, États-Unis ; l&#x27;horloge serait de 1842, mais c&#x27;est à confirmer
+</p><p class="note"><span class="label">Note :</span> cf. CP-13 pour la modélisation SolidWorks faite à partir du scan 3D ; un certain nombre d&#x27;autres horloges ont été scannées dans ce musée, mais les détails n&#x27;ont pas été rendus publics
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> 2025</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/23786" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div><strong>Relations :</strong> CP-13</div></td>
+</tr>
+<tr>
+<td class="id">CP-S-3-1</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/91f5d86bb65ade24b48645a781d35c14d7501c74.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/91f5d86bb65ade24b48645a781d35c14d7501c74.jpg" alt="Miniature du modèle CP-S-3-1" loading="lazy"></a></td>
+<td class="model"><h3>Horloge Borrel (1873) de l&#x27;hôtel de ville de Versailles</h3><p class="desc"><span class="label">Description :</span> horloge examinée en 2017 par Denis Roegel ; l&#x27;horloge n&#x27;a été redécouverte par l&#x27;équipe de Chronospédia qu&#x27;en 2025
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> 2025</div><div><strong>Type :</strong> Scan 3D</div></div><div class="docs"><div class="docs-title">Documentation</div><ul><li><a href="https://www.chronospedia.com/files/asset/91f5d86bb65ade24b48645a781d35c14d7501c74.jpg" target="_blank" rel="noopener">Vue du scan</a></li></ul></div></td>
+</tr>
+<tr>
+<td class="id">CP-S-3-2</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/474712899ca5958397d9d60da4af09c0832960dc.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/474712899ca5958397d9d60da4af09c0832960dc.jpg" alt="Miniature du modèle CP-S-3-2" loading="lazy"></a></td>
+<td class="model"><h3>Horloge Odobey, église Notre-Dame de Versailles</h3><p class="desc"><span class="label">Description :</span> horloge examinée en 2017 par Denis Roegel ; l&#x27;horloge n&#x27;a été redécouverte par l&#x27;équipe de Chronospédia qu&#x27;en 2025
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> 2025</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28624" target="_blank" rel="noopener">Visualiser le modèle ↗</a></td>
+</tr>
+<tr>
+<td class="id">CP-S-3-3</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/bb27483b7032a83cfc2f336c0a710148e32f646b.png" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/bb27483b7032a83cfc2f336c0a710148e32f646b.png" alt="Miniature du modèle CP-S-3-3" loading="lazy"></a></td>
+<td class="model"><h3>Horloge Collette (1763), église Notre-Dame de Versailles</h3><p class="desc"><span class="label">Description :</span> cette horloge se trouvait démontée dans le clocher de l&#x27;église et a été descendue vers 2010 puis entreposée dans un garage ; elle a été sommairement examinée en octobre 2021 par Bernard Draux et a été mentionnée dans les journaux ; quelques jours plus tard, Denis Roegel l&#x27;a examinée, a fait des relevés et a fait une première reconstitution de l&#x27;horloge ; elle a ensuite été déplacée dans un autre local, puis en 2025    découverte par l&#x27;équipe de Chronospédia qui s&#x27;est proposée de la remonter et de la modéliser.
+</p><p class="note"><span class="label">Note :</span> la description de l&#x27;horloge par l&#x27;équipe de Chronospédia affirme qu&#x27;elle aurait été faite à la demande de Louis XV, c&#x27;est déjà ce que disait l&#x27;article du Parisien d&#x27;octobre 2021, mais rien ne vient confirmer cette attribution.
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Laurent Poirot</div><div><strong>Scan 3D :</strong> 2025</div><div><strong>Type :</strong> Scan 3D</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28776" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div class="docs"><div class="docs-title">Documentation</div><ul><li>Denis Roegel : Description préliminaire de l&#x27;ancienne horloge de l&#x27;église Notre-Dame de Versailles (1763), 2021, Archives municipales de Versailles, BR709</li><li><a href="https://124d566b-1a13-49a2-bac5-75552e386ac9.filesusr.com/ugd/d89ba0_759bd2619ce340c29cc9db8ad961229e.pdf" target="_blank" rel="noopener">Denis Roegel : Preliminary description of the old clock of Notre-Dame Church in Versailles (1763) --- First part: before the restoration, February 6, 2026</a></li></ul></div><div><strong>Relations :</strong> CP-14</div></td>
+</tr>
+</tbody></table></div>
+</section>
+<section aria-labelledby="collection-4">
+<div class="group"><h2 id="collection-4">Prêtre</h2><span>2 modèles</span></div>
+<div class="wrap"><table class="catalogue">
+<thead><tr><th>Identifiant</th><th>Miniature</th><th>Modèle et horloge</th><th>Informations</th></tr></thead>
+<tbody>
+<tr>
+<td class="id">EP-1</td>
+<td class="thumbcell"><div class="empty">Pas de miniature</div></td>
+<td class="model"><h3>horloge Collin (1855) du Grand Palais, Paris</h3><p class="desc"><span class="label">Description :</span> horloge initialement installée au Palais de l&#x27;Industrie</p><p class="note"><span class="label">Note :</span> modélisation faite dans le cadre des jeux olympiques de 2024</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> entreprise Prêtre (Mamirolles)</div><div><strong>Logiciel :</strong> SolidWorks ?</div><div><strong>Modélisation :</strong> 2024?</div><div><strong>Type :</strong> CAO</div></div></td>
+</tr>
+<tr>
+<td class="id">EP-2</td>
+<td class="thumbcell"><a class="thumb" href="thumbs/pretre/Vue-Horloge-Morbier.jpg" target="_blank" rel="noopener"><img src="thumbs/pretre/Vue-Horloge-Morbier.jpg" alt="Miniature du modèle EP-2" loading="lazy"></a></td>
+<td class="model"><h3>horloge de l&#x27;église de Morbier (39)</h3><p class="note"><span class="label">Note :</span> modélisation faite dans le cadre de la restauration de l&#x27;horloge</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> entreprise Prêtre (Mamirolles)</div><div><strong>Logiciel :</strong> SolidWorks ?</div><div><strong>Modélisation :</strong> 2025?</div><div><strong>Type :</strong> CAO</div></div></td>
+</tr>
+</tbody></table></div>
+</section>
+<section aria-labelledby="collection-5">
+<div class="group"><h2 id="collection-5">Patrick Favrichon</h2><span>1 modèle</span></div>
+<div class="wrap"><table class="catalogue">
+<thead><tr><th>Identifiant</th><th>Miniature</th><th>Modèle et horloge</th><th>Informations</th></tr></thead>
+<tbody>
+<tr>
+<td class="id">PF-1</td>
+<td class="thumbcell"><a class="thumb" href="thumbs/pf/_3d_img_horloge_lycee.jpg" target="_blank" rel="noopener"><img src="thumbs/pf/_3d_img_horloge_lycee.jpg" alt="Miniature du modèle PF-1" loading="lazy"></a></td>
+<td class="model"><h3>horloge Paget du lycée d&#x27;altitude de Briançon (05)</h3></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Patrick Favrichon</div><div><strong>Logiciel :</strong> SolidWorks</div><div><strong>Modélisation :</strong> 2015</div><div><strong>Type :</strong> CAO</div></div><a class="viewer" href="https://www.youtube.com/watch?v=OjvF_l3SzLU" target="_blank" rel="noopener">Visualiser le modèle ↗</a><div class="docs"><div class="docs-title">Documentation</div><ul><li><a href="http://projet.hda.free.fr/_05_3d_index.html" target="_blank" rel="noopener">page des horloges 3D</a></li></ul></div><div class="extra"><div><strong>Fichiers :</strong> <a href="http://projet.hda.free.fr/_3d_favrichon_horloge_lycee.zip" target="_blank" rel="noopener">STEP et SolidWorks</a></div></div></td>
+</tr>
+</tbody></table></div>
+</section>
+<section aria-labelledby="collection-6">
+<div class="group"><h2 id="collection-6">Silvio Marugg</h2><span>1 modèle</span></div>
+<div class="wrap"><table class="catalogue">
+<thead><tr><th>Identifiant</th><th>Miniature</th><th>Modèle et horloge</th><th>Informations</th></tr></thead>
+<tbody>
+<tr>
+<td class="id">SM-1</td>
+<td class="thumbcell"><div class="empty">Pas de miniature</div></td>
+<td class="model"><h3>ancienne horloge Habrecht (1564) du Fronwagturm, Schaffhausen (Suisse)</h3><p class="desc"><span class="label">Description :</span> l&#x27;ancienne horloge du Fronwagturm, maintenant dans les réserves du musée, a été modélisée vers 2020 ; Silvio Marugg a réalisé un certain nombre de modélisations partielles de mécanismes astronomiques de diverses horloges astronomiques ;
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Silvio Marugg</div><div><strong>Logiciel :</strong> SolidWorks</div><div><strong>Modélisation :</strong> c2020</div><div><strong>Type :</strong> CAO</div></div><div class="docs"><div class="docs-title">Documentation</div><ul><li><span class="ref">Silvio Marugg: Habrecht – Die Schaffhauser Uhrmacherdynastie, 2021</span></li></ul></div></td>
+</tr>
+</tbody></table></div>
+</section>
+<section aria-labelledby="collection-7">
+<div class="group"><h2 id="collection-7">Lycée Diderot</h2><span>1 modèle</span></div>
+<div class="wrap"><table class="catalogue">
+<thead><tr><th>Identifiant</th><th>Miniature</th><th>Modèle et horloge</th><th>Informations</th></tr></thead>
+<tbody>
+<tr>
+<td class="id">LD-1</td>
+<td class="thumbcell"><div class="empty">Pas de miniature</div></td>
+<td class="model"><h3>modélisation partielle de l&#x27;horloge Collin (1867) de l&#x27;église de la Sainte-Trinité (Paris)
+</h3><p class="desc"><span class="label">Description :</span> cette horloge est analogue, mais non identique, à l&#x27;ancienne horloge de la cathédrale Notre-Dame de Paris
+</p><p class="note"><span class="label">Note :</span> il semble que des élèves du lycée Diderot ait réalisé une modélisation partielle de l&#x27;horloge de l&#x27;église de la Trinité, au moment où cette horloge a été démontée de l&#x27;église et remontée dans le lycée, avant d&#x27;être remise en place fin 2025 ou début 2026
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Lycée Diderot, Paris</div><div><strong>Modélisation :</strong> 2022?</div><div><strong>Type :</strong> CAO</div></div></td>
+</tr>
+</tbody></table></div>
+</section>
+<section aria-labelledby="collection-8">
+<div class="group"><h2 id="collection-8">Eliott Colinge</h2><span>4 modèles</span></div>
+<div class="wrap"><table class="catalogue">
+<thead><tr><th>Identifiant</th><th>Miniature</th><th>Modèle et horloge</th><th>Informations</th></tr></thead>
+<tbody>
+<tr>
+<td class="id">EC-1</td>
+<td class="thumbcell"><div class="empty">Pas de miniature</div></td>
+<td class="model"><h3>horloge astronomique de Isaac Habrecht (1578)</h3><p class="desc"><span class="label">Description :</span> horloge exposée au musée Paul Dupuy, Toulouse</p><p class="note"><span class="label">Note :</span> modélisation faite pour le compte de l&#x27;atelier Chronos</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Eliott Colinge</div><div><strong>Logiciel :</strong> Blender</div><div><strong>Modélisation :</strong> c2020</div><div><strong>Type :</strong> Blender</div></div><div class="visual"><strong>Visualisation :</strong> film sur écran dans le musée</div></td>
+</tr>
+<tr>
+<td class="id">EC-2</td>
+<td class="thumbcell"><div class="empty">Pas de miniature</div></td>
+<td class="model"><h3>pendule à planétaire, Antide Janvier (1773)</h3><p class="desc"><span class="label">Description :</span> horloge exposée au musée Paul Dupuy, Toulouse</p><p class="note"><span class="label">Note :</span> modélisation faite pour le compte de l&#x27;atelier Chronos</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Eliott Colinge</div><div><strong>Logiciel :</strong> Blender</div><div><strong>Modélisation :</strong> c2020</div><div><strong>Type :</strong> Blender</div></div><div class="visual"><strong>Visualisation :</strong> film sur écran dans le musée</div><div class="docs"><div class="docs-title">Documentation</div><ul><li><span class="ref">musée Paul Dupuy, Inv 18060</span></li></ul></div></td>
+</tr>
+<tr>
+<td class="id">EC-3</td>
+<td class="thumbcell"><a class="thumb" href="https://www.chronospedia.com/files/asset/86c37a7fcdfffc40a15747066497ee29454ff298.jpg" target="_blank" rel="noopener"><img src="https://www.chronospedia.com/files/asset/86c37a7fcdfffc40a15747066497ee29454ff298.jpg" alt="Miniature du modèle EC-3" loading="lazy"></a></td>
+<td class="model"><h3>horloge Seth Thomas 89</h3><p class="desc"><span class="label">Description :</span> Seth Thomas a fondé son entreprise en 1813 ; le modèle 89 aurait été introduit en 1900 et employé jusqu&#x27;en 1938, mais ces dates demandent à être vérifiées ; il y a plusieurs variantes de mouvements et ce mouvement a subi de nombreuses transformations ; il a été incorporé dans de nombreux boîtiers différents, celui employé ici n&#x27;est qu&#x27;un exemple ; ce mouvement est très courant et se trouve facilement d&#x27;occasion
+</p><p class="note"><span class="label">Note :</span> modélisation faite pour le compte de Chronospédia, afin de la présenter au congrès de la NAWCC en 2024 ; l&#x27;horloge elle-même a été fournie par Robert Frishman
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Eliott Colinge</div><div><strong>Logiciel :</strong> Blender</div><div><strong>Modélisation :</strong> c2024</div><div><strong>Type :</strong> Blender</div></div><a class="viewer" href="https://www.chronospedia.com/s/chronospedia/item/28762" target="_blank" rel="noopener">Visualiser le modèle ↗</a></td>
+</tr>
+<tr>
+<td class="id">EC-4</td>
+<td class="thumbcell"><a class="thumb" href="thumbs/ec/EC-4-thumb1.jpg" target="_blank" rel="noopener"><img src="thumbs/ec/EC-4-thumb1.jpg" alt="Miniature du modèle EC-4" loading="lazy"></a></td>
+<td class="model"><h3>horloge du Palais, Paris</h3><p class="desc"><span class="label">Description :</span> horloge du palais de la cité à Paris, construite vers 1370, peut-être par Henri de Vic, et représentée par Moinet
+</p></td>
+<td class="info"><div class="meta"><div><strong>Auteur du modèle :</strong> Eliott Colinge</div><div><strong>Logiciel :</strong> Blender</div><div><strong>Modélisation :</strong> 2026</div><div><strong>Type :</strong> Blender</div></div><a class="viewer" href="https://www.youtube.com/watch?v=7djOOlzRKwM" target="_blank" rel="noopener">Visualiser le modèle ↗</a></td>
+</tr>
+</tbody></table></div>
+</section>
+<footer>Denis Roegel, 23 décembre 2026</footer>
+</main></body></html>
